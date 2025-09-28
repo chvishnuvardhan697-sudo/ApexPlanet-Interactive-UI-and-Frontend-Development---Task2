@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login & Registration</title>
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+
+      <!-- Tabs -->
+      <ul class="nav nav-tabs mb-3" id="myTab" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="login-tab" data-bs-toggle="tab" data-bs-target="#login" type="button">Login</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="register-tab" data-bs-toggle="tab" data-bs-target="#register" type="button">Register</button>
+        </li>
+      </ul>
+
+      <div class="tab-content">
+        <!-- LOGIN FORM -->
+        <div class="tab-pane fade show active" id="login">
+          <form id="loginForm">
+            <div class="mb-3">
+              <label class="form-label">Email/Username</label>
+              <input type="text" class="form-control" id="loginUser" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Password</label>
+              <div class="input-group">
+                <input type="password" class="form-control" id="loginPwd" required>
+                <button type="button" class="btn btn-outline-secondary" id="toggleLogin">
+                  <i class="fa fa-eye"></i>
+                </button>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Login</button>
+          </form>
+        </div>
+
+        <!-- REGISTER FORM -->
+        <div class="tab-pane fade" id="register">
+          <form id="registerForm">
+            <div class="mb-3">
+              <label class="form-label">Username</label>
+              <input type="text" class="form-control" id="regUser" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control" id="regEmail" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Password</label>
+              <div class="input-group">
+                <input type="password" class="form-control" id="regPwd" required>
+                <button type="button" class="btn btn-outline-secondary" id="toggleReg1">
+                  <i class="fa fa-eye"></i>
+                </button>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Confirm Password</label>
+              <div class="input-group">
+                <input type="password" class="form-control" id="regPwd2" required>
+                <button type="button" class="btn btn-outline-secondary" id="toggleReg2">
+                  <i class="fa fa-eye"></i>
+                </button>
+              </div>
+              <small id="pwdMsg" class="text-danger"></small>
+            </div>
+            <button type="submit" class="btn btn-success w-100">Register</button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Toggle password visibility
+  function togglePwd(btnId, inputId){
+    document.getElementById(btnId).addEventListener("click",()=>{
+      let input = document.getElementById(inputId);
+      let icon = document.querySelector(`#${btnId} i`);
+      if(input.type === "password"){
+        input.type = "text";
+        icon.classList.replace("fa-eye","fa-eye-slash");
+      } else {
+        input.type = "password";
+        icon.classList.replace("fa-eye-slash","fa-eye");
+      }
+    });
+  }
+  togglePwd("toggleLogin","loginPwd");
+  togglePwd("toggleReg1","regPwd");
+  togglePwd("toggleReg2","regPwd2");
+
+  // Register form validation
+  document.getElementById("registerForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    let p1 = document.getElementById("regPwd").value;
+    let p2 = document.getElementById("regPwd2").value;
+    let msg = document.getElementById("pwdMsg");
+    if(p1 !== p2){
+      msg.textContent = "Passwords do not match!";
+    } else {
+      msg.textContent = "";
+      alert("Registered Successfully (Demo)");
+      this.reset();
+    }
+  });
+
+  // Login form
+  document.getElementById("loginForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    alert("Login Successful (Demo)");
+    this.reset();
+  });
+</script>
+</body>
+</html>
